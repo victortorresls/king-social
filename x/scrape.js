@@ -17,8 +17,12 @@
   const lines = document.body.innerText.split("\n").map(s => s.trim()).filter(Boolean);
   const rows = []; let league = "";
   for (let i = 0; i < lines.length; i++) {
-    if (/^\d+ games?$/.test(lines[i + 1] || "")) league = lines[i];
-    if (/^\d{2}:\d{2}$/.test(lines[i]) && lines[i + 8] === "AVERAGE") {
+    // layout 2026-12: league line followed by "· N"; row = time, "in Xh", abbr, home, 6 vals, "GAME AVERAGE", 6 vals, abbr, away, 6 vals
+    if (/^\d+ games?$/.test(lines[i + 1] || "") || /^· \d+$/.test(lines[i + 1] || "")) league = lines[i];
+    if (/^\d{2}:\d{2}$/.test(lines[i]) && lines[i + 10] === "GAME AVERAGE") {
+      rows.push({ league, time: lines[i], home: lines[i + 3], away: lines[i + 18],
+        hv: lines.slice(i + 4, i + 10), av: lines.slice(i + 11, i + 17), aw: lines.slice(i + 19, i + 25) });
+    } else if (/^\d{2}:\d{2}$/.test(lines[i]) && lines[i + 8] === "AVERAGE") {
       rows.push({ league, time: lines[i], home: lines[i + 1], away: lines[i + 15],
         hv: lines.slice(i + 2, i + 8), av: lines.slice(i + 9, i + 15), aw: lines.slice(i + 16, i + 22) });
     }

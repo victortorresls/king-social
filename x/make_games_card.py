@@ -70,7 +70,7 @@ def main():
         y += ch + gap
 
     d.text((W / 2, 1222), "Free stats for every game: thekingstats.com", font=font("Medium", 28), fill=TXT, anchor="ma")
-    d.text((W / 2, 1278), "18+  ·  Historical frequency, not a guarantee  ·  Not betting advice", font=font("Medium", 22), fill=MUTED, anchor="ma")
+    d.text((W / 2, 1278), "18+  ·  Historical frequency, not a guarantee", font=font("Medium", 22), fill=MUTED, anchor="ma")
     im.save(sys.argv[2], "PNG", optimize=True)
     print(sys.argv[2])
 
